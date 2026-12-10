@@ -1,10 +1,10 @@
 @echo off
 setlocal
-title Perpustakaan Admin - Port 8080
+title Perpustakaan Admin - Port 9000
 set "LARAGON=C:\laragon"
-set "URL=http://localhost:8080"
+set "URL=http://localhost:9000"
 set "PROJECT=%~dp0."
-set "PORT=8080"
+set "PORT=9000"
 
 for /d %%d in ("%LARAGON%\bin\php\php-*") do set "PHP=%%d"
 for /d %%d in ("%LARAGON%\bin\mysql\mysql-*") do set "MYSQL=%%d"
@@ -41,7 +41,7 @@ echo ============================================
 echo.
 start "" "%URL%"
 cd "%PROJECT%"
-php -S localhost:%PORT% -t .
+"%PHP%\php.exe" -S localhost:%PORT% -t .
 exit /b 0
 
 :cek
